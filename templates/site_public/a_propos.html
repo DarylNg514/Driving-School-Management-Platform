@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}À propos - Auto-École Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="À propos" %}
+
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h6 class="text-primary mb-2">Auto-École Bosco</h6>
+                <h1 class="display-6 mb-4">{{ ECOLE.presentation }}</h1>
+                <p>Enseignants qualifiés, véhicules neufs et matériel adapté pour réussir votre permis, toutes catégories (A, B, C, D, E, F, G, T), ainsi que le permis international.</p>
+                <p class="mb-4"><strong>{{ ECOLE.slogan }}</strong></p>
+                <a class="btn btn-primary py-3 px-5" href="{% url 'cours' %}">Voir nos formations</a>
+            </div>
+            <div class="col-lg-6">
+                <img class="img-fluid w-100" src="{% static 'img/bosco-voiture.jpg' %}" alt="Voiture d'apprentissage de l'Auto-École Bosco, vue de côté et de l'arrière">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-xxl py-6 bg-light">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h6 class="text-primary mb-2">Notre méthode</h6>
+                <h1 class="display-6 mb-4">Comprendre son véhicule pour mieux conduire</h1>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Tableau de bord et voyants</li>
+                    <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>État du véhicule</li>
+                    <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Moteur et bloc moteur</li>
+                    <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Les balises</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <img class="img-fluid w-100" src="{% static 'img/bosco-affiche.jpg' %}" alt="Affiche de cours de l'Auto-École Bosco : tableau de bord, état du véhicule et moteur">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h6 class="text-primary mb-2">Nos agences</h6>
+            <h1 class="display-6 mb-4">Où nous trouver</h1>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for agence in ECOLE.agences %}
+            <div class="col-lg-4 col-md-6">
+                <div class="bg-light p-4 h-100 text-center">
+                    <i class="fa fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                    <h5>{{ agence.nom }}</h5>
+                    <p class="mb-0 text-secondary">{{ agence.lieu }}<br>{{ agence.ville }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

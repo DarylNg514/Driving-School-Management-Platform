@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Assistant IA - Auto-école Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="Assistant IA" %}
+
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-4">
+                    <h6 class="text-primary text-uppercase mb-2">Posez vos questions</h6>
+                    <h1 class="display-6 mb-3">Votre assistant du permis de conduire</h1>
+                    {% if not user.is_authenticated %}
+                    <p class="text-secondary">
+                        Vous êtes visiteur : {{ limite }} questions par jour.
+                        <a href="{% url 'login' %}">Connectez-vous</a> pour en poser davantage et accéder à tous les documents.
+                    </p>
+                    {% endif %}
+                </div>
+
+                {% csrf_token %}
+
+                <div id="chat" class="bg-light p-4 mb-3" style="height: 420px; overflow-y: auto;">
+                    <div class="d-flex mb-3 justify-content-start">
+                        <div class="p-3 bg-white" style="max-width: 85%;">
+                            Bonjour ! Posez-moi vos questions sur le permis, le code de la route ou l'auto-école.
+                        </div>
+                    </div>
+                </div>
+
+                <form id="form" class="input-group">
+                    <input id="question" type="text" class="form-control p-3 border-0 bg-light"
+                           placeholder="Votre question..." maxlength="500" autocomplete="off">
+                    <button id="envoyer" class="btn btn-primary px-4" type="submit">Envoyer</button>
+                </form>
+                <small id="restant" class="text-secondary d-block mt-2">
+                    {{ restantes }} question(s) restante(s) aujourd'hui
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("form");
+    const champ = document.getElementById("question");
+    const bouton = document.getElementById("envoyer");
+    const restant = document.getElementById("restant");
+    const csrf = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+    function bulle(role, texte) {
+        const ligne = document.createElement("div");
+        ligne.className = "d-flex mb-3 " + (role === "user" ? "justify-content-end" : "justify-content-start");
+        const b = document.createElement("div");
+        b.className = "p-3 " + (role === "user" ? "bg-primary text-white" : "bg-white");
+        b.style.maxWidth = "85%";
+        b.style.whiteSpace = "pre-wrap";
+        b.textContent = texte;
+        ligne.appendChild(b);
+        chat.appendChild(ligne);
+        chat.scrollTop = chat.scrollHeight;
+        return b;
+    }
+
+    function ajouterInfos(b, d) {
+        const badge = document.createElement("span");
+        const docs = d.source === "documents";
+        const aucune = d.source === "aucune";
+        badge.className = "badge d-block mt-3 text-start " +
+            (docs ? "bg-success" : aucune ? "bg-secondary" : "bg-warning text-dark");
+        badge.style.whiteSpace = "normal";
+        badge.textContent = docs
+            ? "✔ Basé sur les documents de l'auto-école-bosco"
+            : aucune
+                ? "Aucune information trouvée dans les documents"
+                : "ℹ Information générale (hors documents de l'auto-école-bosco)";
+        b.appendChild(badge);
+
+        if (docs && d.references && d.references.length) {
+            const refs = document.createElement("div");
+            refs.className = "small mt-2";
+            refs.style.whiteSpace = "normal";
+            refs.appendChild(document.createTextNode("Sources : "));
+            d.references.forEach(function (r, i) {
+                if (i > 0) refs.appendChild(document.createTextNode(" · "));
+                const a = document.createElement("a");
+                a.href = r.url;
+                a.target = "_blank";
+                a.textContent = r.titre + " (p. " + r.page + ")";
+                refs.appendChild(a);
+            });
+            b.appendChild(refs);
+        }
+    }
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const question = champ.value.trim();
+        if (!question) return;
+
+        bulle("user", question);
+        champ.value = "";
+        bouton.disabled = true;
+        const attente = bulle("bot", "…");
+
+        try {
+            const r = await fetch("{% url 'assistant_poser' %}", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "X-CSRFToken": csrf },
+                body: JSON.stringify({ question: question })
+            });
+            const d = await r.json();
+            if (!r.ok) {
+                attente.textContent = d.erreur || "Une erreur est survenue.";
+            } else {
+                attente.textContent = d.reponse;
+                ajouterInfos(attente, d);
+                restant.textContent = d.restant + " question(s) restante(s) aujourd'hui";
+            }
+        } catch (err) {
+            attente.textContent = "Impossible de joindre le serveur.";
+        }
+        bouton.disabled = false;
+        champ.focus();
+    });
+})();
+</script>
+{% endblock %}

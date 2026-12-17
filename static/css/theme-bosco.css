@@ -1,0 +1,156 @@
+/* =========================================================
+   Thème Auto-École Bosco : rouge, blanc, noir
+   À charger APRÈS style.css
+   ========================================================= */
+:root {
+    --primary: #E10600;        /* rouge du logo */
+    --primary-dark: #B00500;   /* survol des boutons */
+    --primary-light: #FF4D45;  /* rouge lisible sur fond noir */
+    --secondary: #6B6B6B;
+    --light: #F5F5F5;
+    --dark: #141414;
+    --darker: #0A0A0A;
+}
+
+::selection { background: var(--primary); color: #fff; }
+
+/* ---- Couleurs utilitaires ---- */
+.text-primary { color: var(--primary) !important; }
+.bg-primary { background-color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+.bg-dark { background-color: var(--dark) !important; }
+.text-dark { color: var(--dark) !important; }
+.border-dark { border-color: var(--dark) !important; }
+.bg-light { background-color: var(--light) !important; }
+.text-accent { color: var(--primary-light) !important; }
+
+/* Sur fond noir, un rouge plus clair pour rester lisible */
+.bg-dark .text-primary,
+.footer .text-primary,
+.copyright .text-primary { color: var(--primary-light) !important; }
+
+/* ---- Liens et titres ---- */
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 { color: var(--dark); }
+
+/* ---- Boutons ---- */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-check:checked + .btn-primary,
+.btn-check:active + .btn-primary,
+.btn-check:focus + .btn-primary {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-light {
+    background-color: #fff;
+    border-color: #fff;
+    color: var(--dark);
+}
+.btn-light:hover,
+.btn-light:focus {
+    background-color: #EDEDED;
+    border-color: #EDEDED;
+    color: var(--dark);
+}
+
+.btn:focus,
+.btn-check:focus + .btn,
+.btn-outline-primary:focus {
+    box-shadow: 0 0 0 .25rem rgba(225, 6, 0, .25);
+}
+
+/* ---- Formulaires ---- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #F28B87;
+    box-shadow: 0 0 0 .25rem rgba(225, 6, 0, .2);
+}
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ---- Tableaux ---- */
+.table-dark,
+.table-dark > tr > th,
+.table-dark > tr > td,
+.table-dark > :not(caption) > * > * {
+    background-color: var(--dark);
+    border-color: #333;
+    color: #fff;
+}
+.table-warning,
+.table-warning > th,
+.table-warning > td,
+.table-warning > :not(caption) > * > * {
+    background-color: #FDECEB;
+    border-color: #F4C5C2;
+    color: var(--dark);
+}
+
+/* ---- Barre de navigation : logo à gauche, liens à droite ---- */
+.navbar { border-bottom: 3px solid var(--primary); }
+.navbar .navbar-brand { padding-top: 0; padding-bottom: 0; }
+
+.brand-logo {
+    display: block;
+    height: auto;
+    width: 240px;
+    max-width: 100%;
+}
+@media (min-width: 576px) { .brand-logo { width: 320px; } }
+@media (min-width: 992px) { .brand-logo { width: 400px; } }
+
+/* Menu replié (moins de 1200 px) : liens les uns sous les autres */
+@media (max-width: 1199.98px) {
+    .navbar .navbar-nav .nav-link { margin-right: 0; padding: 10px 0; }
+    .navbar .navbar-nav { border-top: 1px solid #EEE; }
+}
+
+/* Menu complet sur une seule ligne (1200 px et plus) */
+@media (min-width: 1200px) {
+    .brand-logo { width: 340px; }
+    .navbar .navbar-nav .nav-link { margin-right: 16px; font-size: .92rem; }
+    .navbar a.btn { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+}
+@media (min-width: 1400px) {
+    .brand-logo { width: 420px; }
+    .navbar .navbar-nav .nav-link { margin-right: 20px; font-size: 1rem; }
+}
+@media (min-width: 1700px) {
+    .brand-logo { width: 520px; }
+    .navbar .navbar-nav .nav-link { margin-right: 28px; }
+}
+
+/* ---- Pied de page ---- */
+.footer .btn.btn-link:hover { color: var(--primary-light); }
+.copyright { background: var(--darker); }
+.copyright a { color: var(--primary-light); }
+.copyright a:hover { color: #fff; }

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Comment s'inscrire - Auto-École Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="Comment s'inscrire" %}
+
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h6 class="text-primary mb-2">Inscription</h6>
+                <h1 class="display-6 mb-4">Quatre étapes jusqu'à l'examen</h1>
+
+                <div class="d-flex mb-4">
+                    <div class="btn-lg-square bg-primary text-white flex-shrink-0 me-4 fs-4">1</div>
+                    <div>
+                        <h5>Contactez-nous</h5>
+                        <p class="mb-0">Appelez-nous ou passez dans l'une de nos agences.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="btn-lg-square bg-primary text-white flex-shrink-0 me-4 fs-4">2</div>
+                    <div>
+                        <h5>Inscrivez-vous</h5>
+                        <p class="mb-0">Payez l'inscription et au moins la moitié de la formation. <a href="{% url 'cours' %}">Voir les tarifs</a>.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="btn-lg-square bg-primary text-white flex-shrink-0 me-4 fs-4">3</div>
+                    <div>
+                        <h5>Suivez la formation</h5>
+                        <p class="mb-0">Cours de code en agence, conduite 3 fois par semaine. Le solde est à payer avant le 7ème cours pratique.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <div class="btn-lg-square bg-primary text-white flex-shrink-0 me-4 fs-4">4</div>
+                    <div>
+                        <h5>Déposez votre dossier</h5>
+                        <p class="mb-0">Un mois avant l'examen, avec les pièces ci-contre.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="bg-light p-4 mb-4">
+                    <h5 class="mb-3"><i class="fa fa-folder-open text-primary me-3"></i>Pièces du dossier</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Photocopie de la CNI, de l'acte de naissance ou de la carte de séjour</li>
+                        <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>8 photos 4 x 4 couleur, fond blanc, oreilles dégagées</li>
+                        <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Fiche de candidature remplie et signée</li>
+                        <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Frais de dossier : <a href="{% url 'cours' %}">voir les tarifs</a></li>
+                    </ul>
+                </div>
+
+                <div class="bg-dark text-light p-4">
+                    <h5 class="text-white mb-3">Contactez-nous</h5>
+                    <p class="mb-3">
+                        <i class="fa fa-phone-alt text-primary me-3"></i><a class="text-light" href="tel:{{ ECOLE.tel_1_lien }}">{{ ECOLE.tel_1 }}</a><br>
+                        <i class="fa fa-phone-alt text-primary me-3"></i><a class="text-light" href="tel:{{ ECOLE.tel_2_lien }}">{{ ECOLE.tel_2 }}</a>
+                    </p>
+                    <a class="btn btn-primary w-100 mb-2 py-3" href="tel:{{ ECOLE.tel_1_lien }}">Appeler</a>
+                    <a class="btn btn-outline-light w-100 py-3" href="mailto:{{ ECOLE.email }}?subject=Demande d'inscription">Écrire par email</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

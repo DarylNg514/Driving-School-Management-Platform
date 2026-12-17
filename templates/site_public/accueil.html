@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Auto-École Bosco : permis de conduire à Douala{% endblock %}
+{% block content %}
+
+<!-- Bandeau d'accueil -->
+<div class="container-fluid p-0 position-relative" style="min-height: 520px; background: linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.72)), url('{% static 'img/Backgroud5.jpg' %}') center / cover no-repeat;">
+    <div class="container d-flex align-items-center" style="min-height: 520px;">
+        <div class="col-lg-8 py-5">
+            <p class="text-accent fw-bold fs-5 mb-2">{{ ECOLE.slogan }}</p>            <h1 class="display-3 text-white mb-4">Passez votre permis avec l'Auto-École Bosco</h1>
+            <p class="fs-5 text-white mb-5">Toutes catégories, à Douala.</p>
+            <a href="{% url 'rendez_vous' %}" class="btn btn-primary py-3 px-5 me-3 mb-2">Comment s'inscrire</a>
+            <a href="{% url 'cours' %}" class="btn btn-light py-3 px-5 mb-2">Formations et tarifs</a>
+        </div>
+    </div>
+</div>
+
+<!-- Points clés -->
+<div class="container-xxl">
+    <div class="container">
+        <div class="row g-0 gx-5 bg-white shadow-sm" style="margin-top: -50px; position: relative; z-index: 2;">
+            <div class="col-lg-4 py-4 px-4 border-bottom border-lg-0">
+                <h5><i class="fa fa-id-card text-primary me-3"></i>Toutes catégories</h5>
+                <p class="mb-0 text-secondary">A, B, C, D, E, F, G, T et permis international.</p>
+            </div>
+            <div class="col-lg-4 py-4 px-4 border-bottom border-lg-0">
+                <h5><i class="fa fa-map-marker-alt text-primary me-3"></i>{{ ECOLE.agences|length }} agences à Douala</h5>
+                <p class="mb-0 text-secondary">{% for a in ECOLE.agences %}{{ a.nom }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+            </div>
+            <div class="col-lg-4 py-4 px-4">
+                <h5><i class="fa fa-wallet text-primary me-3"></i>Prix abordables</h5>
+                <p class="mb-0 text-secondary">À la portée de toutes les bourses.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Présentation -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <img class="img-fluid w-100" src="{% static 'img/bosco-voiture.jpg' %}" alt="Voiture d'apprentissage de l'Auto-École Bosco, une Toyota Yaris rouge">
+            </div>
+            <div class="col-lg-6">
+                <h6 class="text-primary mb-2">Qui sommes-nous</h6>
+                <h1 class="display-6 mb-4">Votre auto-école à Douala</h1>
+                <p class="mb-4">{{ ECOLE.nom }} est un {{ ECOLE.presentation|lower }}. Nous vous accompagnons de la première leçon de code jusqu'à l'examen.</p>
+                <a class="btn btn-primary py-3 px-5" href="{% url 'a_propos' %}">En savoir plus</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Atouts -->
+{% if atouts %}
+<div class="container-xxl py-6 bg-light">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h6 class="text-primary mb-2">Nos atouts</h6>
+            <h1 class="display-6 mb-4">Pourquoi choisir Bosco</h1>
+        </div>
+        <div class="row g-3">
+            {% for atout in atouts %}
+            <div class="col-lg-4 col-md-6">
+                <div class="bg-white p-4 h-100 d-flex align-items-center">
+                    <i class="fa {{ atout.icone }} fa-2x text-primary me-4"></i>
+                    <h6 class="mb-0">{{ atout.texte }}</h6>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Services -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h6 class="text-primary mb-2">Nos services</h6>
+            <h1 class="display-6 mb-4">Ce que nous vous proposons</h1>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-3 col-md-6">
+                <div class="bg-light p-4 h-100 border-bottom border-primary border-3">
+                    <i class="fa {{ service.icone }} fa-2x text-primary mb-3"></i>
+                    <h5>{{ service.nom }}</h5>
+                    <p class="mb-0 text-secondary">{{ service.description }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="text-center text-secondary mb-0">Nos services seront bientôt affichés ici.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Autres services (affichés seulement s'il y en a) -->
+{% if services_bureau %}
+<div class="container-xxl py-6 bg-light">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h6 class="text-primary mb-2">Autres services</h6>
+        </div>
+        <div class="row g-3 justify-content-center text-center">
+            {% for s in services_bureau %}
+            <div class="col-6 col-md-4 col-lg">
+                <div class="bg-white p-4 h-100 border-bottom border-primary border-3">
+                    <i class="fa {{ s.icone }} fa-2x text-primary mb-3"></i>
+                    <h6 class="mb-0">{{ s.nom }}</h6>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Tarifs -->
+{% if formations_une %}
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <h6 class="text-primary mb-2">Tarifs</h6>
+                <h1 class="display-6 mb-4">Des prix abordables</h1>
+                <p class="mb-4">À la portée de toutes les bourses.</p>
+                <a class="btn btn-primary py-3 px-5" href="{% url 'cours' %}">Voir les tarifs</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3 text-center">
+                    {% for f in formations_une %}
+                    <div class="col-sm-4">
+                        <div class="bg-light p-4 h-100">
+                            <h3 class="text-primary fs-4">{{ f.montant }}</h3>
+                            <p class="mb-0">{{ f.nom }}<br><small class="text-secondary">{{ f.unite_prix }}{% if f.unite_prix and f.duree %}, {% endif %}{{ f.duree }}</small></p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Agences -->
+<div class="container-xxl py-6 bg-light">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h6 class="text-primary mb-2">Nos agences</h6>
+            <h1 class="display-6 mb-4">Près de chez vous</h1>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for agence in ECOLE.agences %}
+            <div class="col-lg-4 col-md-6">
+                <div class="bg-white p-4 h-100 text-center">
+                    <i class="fa fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                    <h5>{{ agence.nom }}</h5>
+                    <p class="mb-0 text-secondary">{{ agence.lieu }}<br>{{ agence.ville }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Espace élève -->
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="bg-dark text-light p-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="text-white mb-3">Déjà inscrit ?</h2>
+                    <p class="mb-0">Retrouvez vos documents de cours et posez vos questions à l'assistant IA.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a class="btn btn-primary py-3 px-4 me-2 mb-2" href="{% url 'login' %}">Espace élève</a>
+                    <a class="btn btn-outline-light py-3 px-4 mb-2" href="{% url 'assistant' %}">Assistant IA</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ titre_page }} - Auto-école Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre=titre_page %}
+<div class="container-xxl py-6">
+    <div class="container">
+        {% regroup documents by categorie as groupes %}
+        {% for groupe in groupes %}
+            <h5 class="text-primary text-uppercase mt-4 mb-3">{{ groupe.grouper|default:"Autres" }}</h5>
+            <div class="list-group mb-4">
+                {% for doc in groupe.list %}
+                    <a class="list-group-item list-group-item-action py-3" href="{% url 'telecharger' doc.pk %}" target="_blank">
+                        <i class="fa fa-file-pdf text-primary me-3"></i><strong>{{ doc.titre }}</strong>
+                        {% if not doc.public %}<span class="badge bg-dark ms-2">Élèves</span>{% endif %}
+                        {% if doc.description %}<div class="small text-secondary ms-4 ps-2">{{ doc.description }}</div>{% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        {% empty %}
+            <p class="text-secondary text-center">Aucun document pour le moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

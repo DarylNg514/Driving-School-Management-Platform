@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact - Auto-École Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="Contact" %}
+
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h6 class="text-primary mb-2">Nous contacter</h6>
+                <h1 class="display-6 mb-4">Appelez-nous ou passez nous voir</h1>
+
+                <div class="d-flex mb-4">
+                    <i class="fa fa-phone-alt fa-lg text-primary mt-1 me-4"></i>
+                    <div>
+                        <h5>Téléphone</h5>
+                        <p class="mb-0">
+                            <a href="tel:{{ ECOLE.tel_1_lien }}">{{ ECOLE.tel_1 }}</a> /
+                            <a href="tel:{{ ECOLE.tel_2_lien }}">{{ ECOLE.tel_2 }}</a>
+                            {% for numero in ECOLE.autres_tel %} / {{ numero }}{% endfor %}
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex mb-4">
+                    <i class="fa fa-envelope fa-lg text-primary mt-1 me-4"></i>
+                    <div>
+                        <h5>Email</h5>
+                        <p class="mb-0"><a href="mailto:{{ ECOLE.email }}">{{ ECOLE.email }}</a></p>
+                    </div>
+                </div>
+
+                <h5 class="mt-5 mb-3">Nos agences</h5>
+                <div class="row g-3">
+                    {% for agence in ECOLE.agences %}
+                    <div class="col-sm-6">
+                        <div class="bg-light p-3 h-100">
+                            <strong><i class="fa fa-map-marker-alt text-primary me-2"></i>{{ agence.nom }}</strong><br>
+                            <span class="text-secondary">{{ agence.lieu }}, {{ agence.ville }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-5">
+                    <a class="btn btn-primary py-3 px-5 me-2 mb-2" href="tel:{{ ECOLE.tel_1_lien }}">Appeler</a>
+                    <a class="btn btn-outline-primary py-3 px-5 mb-2" href="mailto:{{ ECOLE.email }}">Écrire</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <h5 class="mb-3">Repérez notre enseigne</h5>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <img class="img-fluid w-100" style="object-fit: cover; height: 100%; max-height: 420px;" src="{% static 'img/bosco-fleche.jpg' %}" alt="Enseigne de l'Auto-École Bosco avec la liste des catégories de permis">
+                    </div>
+                    <div class="col-sm-6">
+                        <img class="img-fluid w-100" style="object-fit: cover; height: 100%; max-height: 420px;" src="{% static 'img/bosco-panneau.jpg' %}" alt="Panneau fléché de l'Auto-École Bosco au bord de la route">
+                    </div>
+                </div>
+                <p class="text-secondary mt-3 mb-0">Suivez les panneaux fléchés rouges et blancs.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

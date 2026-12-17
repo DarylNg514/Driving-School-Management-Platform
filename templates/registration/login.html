@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Connexion - Auto-école Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="Espace élève" %}
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="text-primary text-uppercase mb-2">Connexion</h6>
+                <h1 class="display-6 mb-4">Accédez à votre espace</h1>
+                {% if form.errors %}
+                    <div class="alert alert-danger">Identifiant ou mot de passe incorrect.</div>
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control border-0 bg-light" id="id_username" placeholder="Identifiant" required autofocus>
+                        <label for="id_username">Identifiant</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" name="password" class="form-control border-0 bg-light" id="id_password" placeholder="Mot de passe" required>
+                        <label for="id_password">Mot de passe</label>
+                    </div>
+                    <button class="btn btn-primary w-100 py-3" type="submit">Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

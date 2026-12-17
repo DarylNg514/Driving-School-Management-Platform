@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Mon espace - Auto-école Bosco{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="Mon espace" %}
+<div class="container-xxl py-6">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+            <h6 class="text-primary text-uppercase mb-2">Bienvenue</h6>
+            <h1 class="display-6 mb-4">Bonjour {{ user.first_name|default:user.username }} 👋</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <a href="{% url 'documents_eleve' %}" class="text-decoration-none">
+                    <div class="bg-light p-5 text-center h-100 border-bottom border-primary border-3">
+                        <i class="fa fa-file-pdf fa-3x text-primary mb-3"></i>
+                        <h5 class="text-dark">Documents</h5>
+                        <p class="text-secondary mb-0">Cours et fiches à télécharger</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="bg-light p-5 text-center h-100">
+                    <i class="fa fa-pen fa-3x text-primary mb-3"></i>
+                    <h5>Examens</h5>
+                    <p class="text-secondary mb-0">Bientôt disponible</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="bg-light p-5 text-center h-100">
+                    <i class="fa fa-robot fa-3x text-primary mb-3"></i>
+                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                        <a href="{% url 'assistant' %}" class="text-decoration-none">
+                            <div class="bg-light p-5 text-center h-100 border-bottom border-primary border-3">
+                                <i class="fa fa-robot fa-3x text-primary mb-3"></i>
+                                <h5 class="text-dark">Assistant IA</h5>
+                                <p class="text-secondary mb-0">Posez vos questions</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Formations et tarifs - Auto-École Bosco{% endblock %}
+{% block description %}Formations et tarifs de l'Auto-École Bosco à Douala. Prix abordables, paiement en deux tranches.{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with titre="Formations et tarifs" %}
+
+<div class="container-xxl py-6">
+    <div class="container">
+
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h6 class="text-primary mb-2">Nos formations</h6>
+            <h1 class="display-6 mb-3">Des prix abordables, à la portée de toutes les bourses</h1>
+        </div>
+
+        {% if formations %}
+            {% include "partials/tableau_tarifs.html" with titre="Formations" lignes=formations avec_duree=True %}
+        {% else %}
+            <p class="text-center text-secondary">Appelez-nous pour connaître nos tarifs.</p>
+        {% endif %}
+
+        {% if frais %}
+            {% include "partials/tableau_tarifs.html" with titre="Frais" lignes=frais avec_duree=False %}
+        {% endif %}
+
+        <p class="small text-secondary mb-5">Prix en F CFA. Confirmez-les auprès de l'agence.</p>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h4 class="mb-3"><i class="fa fa-wallet text-primary me-3"></i>Paiement en 2 tranches</h4>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>À l'inscription : au moins la moitié.</li>
+                    <li class="mb-2"><i class="fa fa-check text-primary me-3"></i>Le solde : avant le 7ème cours pratique.</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-6">
+                <h4 class="mb-3"><i class="fa fa-chalkboard-teacher text-primary me-3"></i>Cours théoriques</h4>
+                <p class="mb-0">En agence, le matin dès 8h30 et le soir de 17h à 19h. Demandez le planning de votre agence.</p>
+            </div>
+
+            <div class="col-lg-6">
+                <h4 class="mb-3"><i class="fa fa-car-side text-primary me-3"></i>Cours pratiques</h4>
+                <p class="mb-0">3 fois par semaine, partout en ville, aux jours et heures de votre choix. Un supplément s'applique à domicile ou au bureau.</p>
+            </div>
+
+            <div class="col-lg-6">
+                <h4 class="mb-3"><i class="fa fa-book text-primary me-3"></i>Fournitures</h4>
+                <p class="mb-2">À prévoir : un cahier de 200 pages et deux stylos (bleu et rouge).</p>
+                {% if fournitures %}
+                <ul class="list-unstyled mb-0">
+                    {% for f in fournitures %}
+                    <li class="mb-1"><i class="fa fa-check text-primary me-3"></i>{{ f.nom }} : <strong>{{ f.montant }}</strong></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a class="btn btn-primary py-3 px-5 me-2 mb-2" href="{% url 'rendez_vous' %}">Comment s'inscrire</a>
+            <a class="btn btn-outline-primary py-3 px-5 mb-2" href="{% url 'contact' %}">Nous contacter</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
