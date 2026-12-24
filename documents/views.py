@@ -1,3 +1,4 @@
+from django.core.exceptions import PermissionDenied
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.http import FileResponse
@@ -21,6 +22,8 @@ def documents_publics(request):
 
 @login_required
 def documents_eleve(request):
+    if not request.user.acces_documents:
+        raise PermissionDenied
     return render(
         request,
         "documents/liste.html",
@@ -32,4 +35,6 @@ def telecharger(request, pk):
     doc = get_object_or_404(Document, pk=pk)
     if not doc.public and not request.user.is_authenticated:
         return redirect_to_login(request.get_full_path())
+    if not doc.public and not request.user.acces_documents:
+        raise PermissionDenied
     return FileResponse(doc.fichier.open("rb"))

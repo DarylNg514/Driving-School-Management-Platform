@@ -13,6 +13,13 @@ class User(AbstractUser):
     def est_eleve(self):
         return self.role == self.Role.ELEVE
 
+    @property
+    def acces_documents(self):
+        return self.is_active and (
+            self.is_superuser or (self.is_staff and self.role == self.Role.ADMIN)
+            or (self.est_eleve and getattr(self, "profil_eleve", None) and self.profil_eleve.actif)
+        )
+
     def save(self, *args, **kwargs):
         if self.is_superuser:
             self.role = self.Role.ADMIN
